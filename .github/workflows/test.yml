@@ -1,0 +1,38 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: playwright install --with-deps chromium
+      - run: pytest
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t doorframe .
+      - name: It starts, and keeps strangers out
+        run: |
+          echo 'port = 8099' > doorframe.toml
+          docker run -d --name d -p 8099:8099 -e DOORFRAME_TOKEN=only-for-this-test-run -v "$PWD/doorframe.toml:/config/doorframe.toml:ro" doorframe
+          sleep 3
+          curl -fsS localhost:8099/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8099/)" = 401

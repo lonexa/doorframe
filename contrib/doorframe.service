@@ -1,0 +1,21 @@
+# /etc/systemd/system/doorframe.service, for "pipx install" as the user "frame".
+# Put doorframe.toml in that user's home, and any secrets in ~/doorframe.env (chmod 600).
+[Unit]
+Description=Doorframe
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=frame
+WorkingDirectory=/home/frame
+EnvironmentFile=-/home/frame/doorframe.env
+ExecStart=/home/frame/.local/bin/doorframe
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

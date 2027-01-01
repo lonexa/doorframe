@@ -1,0 +1,22 @@
+# /etc/systemd/system/kiosk.service: one full-screen browser and no desktop, using cage (a Wayland kiosk).
+# apt install cage chromium
+[Unit]
+Description=Full-screen browser
+After=doorframe.service systemd-user-sessions.service
+
+[Service]
+User=frame
+PAMName=login
+TTYPath=/dev/tty7
+StandardInput=tty
+Environment=URL=http://127.0.0.1:8099
+ExecStartPre=+/usr/bin/chvt 7
+ExecStart=/usr/bin/cage -- chromium --ozone-platform=wayland --kiosk --no-first-run --noerrdialogs \
+  --autoplay-policy=no-user-gesture-required --password-store=basic --disk-cache-size=33554432 \
+  --user-data-dir=%t/kiosk-chromium ${URL}
+RuntimeDirectory=kiosk-chromium
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

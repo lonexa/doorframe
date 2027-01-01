@@ -1,0 +1,12 @@
+services:
+  doorframe:
+    build: .
+    restart: unless-stopped
+    ports: ["8099:8099"]
+    environment:
+      DOORFRAME_TOKEN: ${DOORFRAME_TOKEN:?put a long random string in .env}
+      DOORFRAME_FRIGATE_PASSWORD: ${DOORFRAME_FRIGATE_PASSWORD:-}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./doorframe.toml:/config/doorframe.toml:ro
+      - ${PHOTOS:-./photos}:/photos:ro    # and set folder = "/photos" in doorframe.toml

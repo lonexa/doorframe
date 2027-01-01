@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doorframe"
+description = "A photo frame that turns into your door camera when someone's there. For Frigate, without Home Assistant or MQTT."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pillow>=10.3"]
+dynamic = ["version"]
+keywords = ["frigate", "nvr", "kiosk", "photo-frame", "dashboard", "self-hosted", "raspberry-pi"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "playwright>=1.45", "ruff>=0.6"]
+
+[project.scripts]
+doorframe = "doorframe.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lonexa/doorframe"
+
+[tool.hatch.version]
+path = "src/doorframe/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "doorframe.example.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S310", "S311", "S324", "SIM105", "S501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"scripts/*" = ["S", "E501"]
+"src/doorframe/demo.py" = ["E501"]

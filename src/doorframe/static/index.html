@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Doorframe</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true">
+  <defs>
+    <path id="s-cloud" d="M17 47a11 11 0 0 1-1-22 16 16 0 0 1 31-2 12 12 0 0 1 1 24z"/>
+    <symbol id="i-clear" viewBox="0 0 64 64"><g class="sun"><circle cx="32" cy="32" r="12"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></g></symbol>
+    <symbol id="i-clear-night" viewBox="0 0 64 64"><path class="moon" d="M50 39A21 21 0 0 1 25 14a21 21 0 1 0 25 25z"/></symbol>
+    <symbol id="i-partly" viewBox="0 0 64 64"><g class="sun"><circle cx="41" cy="21" r="9"/><path d="M41 3v5M59 21h-5M53.7 8.3l-3.5 3.5M28.3 8.3l3.5 3.5"/></g><use href="#s-cloud" class="cloud" transform="translate(-3 7)"/></symbol>
+    <symbol id="i-partly-night" viewBox="0 0 64 64"><path class="moon" d="M56 22A13 13 0 0 1 40 6a13 13 0 1 0 16 16z"/><use href="#s-cloud" class="cloud" transform="translate(-3 7)"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud" transform="translate(0 -9)"/><path class="mist" d="M10 46h44M16 54h32"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud" transform="translate(0 -9)"/><path class="wet" d="M21 45l-4 11M33 45l-4 11M45 45l-4 11"/></symbol>
+    <symbol id="i-sleet" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud" transform="translate(0 -9)"/><path class="wet" d="M21 45l-4 11M45 45l-4 11"/><path class="flake" d="M31 46v.1M30 55v.1"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud" transform="translate(0 -9)"/><path class="flake" d="M19 46v.1M32 46v.1M45 46v.1M25 55v.1M38 55v.1"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 64 64"><use href="#s-cloud" class="cloud" transform="translate(0 -9)"/><path class="bolt" d="M35 36l-9 12h8l-4 12 13-15h-8l4-9z"/></symbol>
+  </defs>
+</svg>
+
+<main id="stage">
+  <section class="page" id="photos">
+    <img alt=""><img alt="">
+    <div class="shade"></div>
+  </section>
+
+  <section class="page" id="weather">
+    <div class="now">
+      <svg class="icon" id="now-icon"></svg>
+      <div>
+        <div class="temp" id="now-temp"></div>
+        <div class="words" id="now-words"></div>
+        <div class="small" id="now-more"></div>
+      </div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="hours" id="hours"></div>
+    <div class="credit">Weather data by Open-Meteo.com</div>
+  </section>
+
+  <section class="page" id="cameras"><div class="grid" id="grid"></div></section>
+
+  <section class="page" id="checks"><div class="tiles" id="tiles"></div></section>
+
+  <section class="page" id="waiting"><p>Waiting for something to show</p></section>
+
+  <div id="clock"><div class="time"></div><div class="date"></div></div>
+  <div id="corner"><svg class="icon" id="corner-icon"></svg><span id="corner-temp"></span><div id="caption"></div></div>
+</main>
+
+<section id="night"><div class="time"></div></section>
+
+<section id="alert" aria-live="assertive">
+  <header><span id="alert-title"></span><span id="alert-note"></span><span class="time"></span></header>
+  <div class="views" id="views"></div>
+</section>
+
+<div id="notes"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

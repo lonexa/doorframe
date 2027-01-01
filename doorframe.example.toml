@@ -1,0 +1,75 @@
+# Copy this to doorframe.toml. Everything is optional: leave out what you don't have.
+# "doorframe check" tries each part and says what works.
+
+listen = "127.0.0.1"    # only this machine. "0.0.0.0" lets other screens in, and then DOORFRAME_TOKEN must be set.
+port = 8099
+chime_cooldown = 60     # seconds before the same thing at the same camera chimes again
+
+[frigate]
+url = "http://192.0.2.10:5000"
+# Frigate's port 5000 needs no login. For port 8971, use https and give a user;
+# put the password in DOORFRAME_FRIGATE_PASSWORD.
+# url = "https://192.0.2.10:8971"
+# user = "wall"
+# verify_tls = false                        # Frigate's own certificate is self-signed
+# cameras = ["front_door", "driveway"]      # only these, in this order; all of them if left out
+# live = false                              # still pictures only, for a very slow device
+
+# What may take over the screen. The first rule that fits is used. Without any, a person at any camera does.
+[[rules]]
+labels = ["person"]
+cameras = ["front_door"]
+# zones = ["porch"]     # any of these Frigate zones
+# min_score = 0.75
+hold = 20               # seconds the camera stays up after they've gone
+max_seconds = 300       # give the screen back after this long even if they haven't
+chime = "always"        # "day": not in quiet hours; "always"; or "never"
+
+[[rules]]
+labels = ["car"]
+cameras = ["driveway"]
+when = "day"            # "day", "night" (by sunrise and sunset if [weather] is set) or "always"
+chime = "never"
+
+# Cameras Frigate doesn't have. Any address that returns a picture will do.
+# [[cameras]]
+# name = "Workshop"
+# snapshot = "http://192.0.2.20/snapshot.jpg"
+
+[photos]
+folder = "~/Pictures"   # searched with its subfolders, and never written to
+seconds = 20
+captions = true         # month and year, from the photo itself
+fill = true             # a blurred copy behind photos of another shape
+
+[weather]               # from Open-Meteo; no account needed
+latitude = 51.48
+longitude = 0.0
+units = "metric"        # or "us", "uk"
+
+# A pill at the top of the screen says so when one of these stops answering.
+# [[checks]]
+# name = "Internet"
+# tcp = "1.1.1.1:443"
+# [[checks]]
+# name = "Media server"
+# http = "http://192.0.2.30:8096"
+
+[quiet]
+start = "22:00"
+end = "07:00"
+screen = "clock"        # a dim clock; "off" for a black screen; "normal" only silences the chime
+
+# What to turn through, and for how long. Pages with nothing to show are skipped.
+[[pages]]
+show = "photos"
+seconds = 120
+[[pages]]
+show = "weather"
+seconds = 20
+[[pages]]
+show = "cameras"
+seconds = 20
+# [[pages]]
+# show = "checks"
+# seconds = 15
