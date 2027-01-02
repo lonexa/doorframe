@@ -13,8 +13,8 @@ jobs:
       matrix:
         python: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -27,12 +27,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t doorframe .
       - name: It starts, and keeps strangers out
         run: |
           echo 'port = 8099' > doorframe.toml
-          docker run -d --name d -p 8099:8099 -e DOORFRAME_TOKEN=only-for-this-test-run -v "$PWD/doorframe.toml:/config/doorframe.toml:ro" doorframe
+          docker run -d --name doorframe -p 8099:8099 -e DOORFRAME_TOKEN=only-for-this-test-run -v "$PWD/doorframe.toml:/config/doorframe.toml:ro" doorframe
           sleep 3
           curl -fsS localhost:8099/healthz
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8099/)" = 401
